@@ -8,4 +8,11 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `@use "/src/styles/_variables.scss" as *;`,
+      },
+    },
+  }, 
 })
