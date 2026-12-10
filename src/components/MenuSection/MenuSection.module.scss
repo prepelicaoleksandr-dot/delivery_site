@@ -1,0 +1,281 @@
+.section {
+  padding: 50px 0 80px;
+  background-color: $bg-primary;
+}
+
+.heading {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: $text-primary;
+  margin-bottom: 45px;
+}
+
+/* Категории */
+.categoriesWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 90px; // Запас снизу под вылетающие фото блюд
+}
+
+.navArrow {
+  font-size: 36px;
+  font-weight: 700;
+  color: $text-primary;
+  padding: 8px 12px;
+  line-height: 1;
+  transition: $transition;
+
+  &:hover {
+    color: $accent;
+    transform: scale(1.15);
+  }
+
+  @media (max-width: $bp-mobile) {
+    display: none;
+  }
+}
+
+.categoriesList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.categoryCard {
+  width: 120px;
+  height: 145px;
+  background-color: $bg-card;
+  border-radius: $radius-md;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 12px;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  &.active {
+    height: 168px; // Активная карточка выше остальных, как в макете
+    background: linear-gradient(180deg, #b80d0d 0%, #800606 100%);
+    color: $text-on-dark;
+    box-shadow: 0 16px 32px rgba(184, 13, 13, 0.28);
+
+    .catIconBox {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: $bg-primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .catName {
+      color: $text-on-dark;
+    }
+
+    .catArrow {
+      background-color: $bg-primary;
+      color: $accent;
+    }
+  }
+}
+
+.catIconBox {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: $transition;
+}
+
+.catEmoji {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.catName {
+  font-size: 14px;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.catArrow {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: $accent;
+  color: $text-on-dark;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Сетка карточек блюд */
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px 32px; // Большой вертикальный отступ на случай раскрытия See More
+  max-width: 1020px;
+  margin: 0 auto;
+
+  @media (max-width: $bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $bp-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.productCard {
+  position: relative;
+  background-color: $bg-card;
+  border-radius: $radius-md;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  padding: 105px 24px 24px; // Отступ сверху под выступающую картинку
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.11);
+
+    .productImg {
+      transform: translateX(-50%) scale(1.06);
+    }
+  }
+}
+
+.hotBadge {
+  position: absolute;
+  top: -16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba($accent, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.imageWrapper {
+  position: absolute;
+  top: -65px;
+  left: 50%;
+  width: 210px;
+  height: 160px;
+  pointer-events: none;
+}
+
+.productImg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.18));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.productTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: $text-primary;
+  margin-bottom: 4px;
+}
+
+.stars {
+  color: $accent-gold;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.priceBox {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.oldPrice {
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-muted;
+  text-decoration: line-through;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.addBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b80d0d 0%, #800606 100%);
+  color: $text-on-dark;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(184, 13, 13, 0.25);
+  transition: $transition;
+
+  &:hover {
+    transform: scale(1.1);
+    background: $accent-hover;
+  }
+}
+
+.moreWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.seeMoreBtn {
+  background: linear-gradient(180deg, #b80d0d 0%, #800606 100%);
+  color: $text-on-dark;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 34px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(184, 13, 13, 0.25);
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(184, 13, 13, 0.35);
+  }
+}

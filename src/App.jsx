@@ -1,6 +1,7 @@
 import Header from './components/Header/Header.jsx';
 import Hero from './components/Hero/Hero';
 import TodayDeal from './components/TodayDeal/TodayDeal';
+import MenuSection from './components/MenuSection/MenuSection';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
 
       <main>
         <TodayDeal />
+        <MenuSection />
       </main>
     </div>
   );

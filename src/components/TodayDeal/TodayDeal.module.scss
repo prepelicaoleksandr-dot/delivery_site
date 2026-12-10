@@ -22,19 +22,25 @@
   grid-template-columns: 1.2fr 1fr;
   align-items: center;
   background: linear-gradient(95deg, #2b0404 0%, #6e0808 55%, #b30e0e 100%);
+  border: 1px solid rgba($accent-gold, 0); // Невидимая рамка, чтобы при появлении не прыгали размеры
   border-radius: $radius-md;
   padding: 42px 54px;
   color: $text-on-dark;
   box-shadow: 0 18px 40px rgba(122, 9, 9, 0.22);
   cursor: pointer;
-  transition: $transition;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 24px 48px rgba(122, 9, 9, 0.3);
+    border-color: rgba($accent-gold, 0.45);
+    box-shadow: 0 24px 55px rgba(184, 13, 13, 0.38);
 
     .burgerImg {
-      transform: scale(1.04) rotate(-2deg);
+      transform: translateY(-6px) scale(1.04) rotate(-2deg);
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .partyIcon {
+      transform: rotate(8deg) scale(1.15);
     }
   }
 
@@ -43,6 +49,14 @@
     padding: 36px 28px;
     text-align: center;
   }
+}
+
+.partyIcon {
+  display: inline-block;
+  font-size: 28px;
+  line-height: 1;
+  transform: rotate(-10deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .info {
