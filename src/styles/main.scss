@@ -24,3 +24,9 @@
     background-position: 79% center;
   }
 }
+
+body {
+  background-color: $bg-primary;
+  color: $text-primary;
+  overflow-x: hidden;
+}

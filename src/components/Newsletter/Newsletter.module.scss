@@ -99,6 +99,10 @@
   margin-top: -4px;
   flex-shrink: 0;
 
+  @media (max-width: $bp-tablet) {
+    display: none;
+  }
+
   @media (max-width: $bp-mobile) {
     font-size: 28px;
     margin-top: 0;

@@ -67,6 +67,12 @@
   &::-webkit-scrollbar {
     display: none;
   }
+
+  @media (max-width: $bp-mobile) {
+    gap: 16px;
+    padding: 32px 20px;
+    margin: 0 -20px;
+  }
 }
 
 .categoryCard {
@@ -182,9 +188,8 @@
 
   @media (max-width: $bp-mobile) {
     width: 100%;
-    max-width: 360px;
   }
-
+  
   &:hover {
     transform: translateY(-5px);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.11);
