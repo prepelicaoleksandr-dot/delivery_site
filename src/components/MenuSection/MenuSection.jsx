@@ -15,17 +15,19 @@ function MenuSection({ onAddToCart }) {
 
   const activeIndex = CATEGORIES.findIndex((cat) => cat.id === activeCategory);
 
-  // Выбор категории по клику или стрелкам с плавной доводкой в центр ленты
+  // Выбор категории: на десктопе/планшете центрируем слайд, на мобилке работает сетка
   const handleSelectCategory = (categoryId, index) => {
     setActiveCategory(categoryId);
     setShowAll(false);
 
-    const cardElement = sliderRef.current?.children[index];
-    cardElement?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: 'center',
-    });
+    if (window.innerWidth > 640) {
+      const cardElement = sliderRef.current?.children[index];
+      cardElement?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }
   };
 
   // Переключение по стрелкам < и > по кругу
@@ -41,7 +43,7 @@ function MenuSection({ onAddToCart }) {
       <div className="container">
         <h2 className={styles.heading}>Main Category</h2>
 
-        {/* Горизонтальный слайдер категорий */}
+        {/* Категории: слайдер на десктопе/планшете, сетка 2 колонки на мобилке */}
         <div className={styles.categoriesWrapper}>
           <button
             type="button"

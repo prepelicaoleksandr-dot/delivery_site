@@ -3,8 +3,8 @@
 // ==========================================
 
 // Backgrounds
-$bg-primary: #ffffff;
-$bg-secondary: #f8f8fa;
+$bg-primary: #f3f4f6;
+$bg-secondary: #e9ecf0;
 $bg-card: #ffffff;
 
 // Hero Radial Gradient
@@ -21,13 +21,13 @@ $accent-light: rgba(200, 16, 16, 0.08);
 // Typography Colors
 $text-primary: #18181b;
 $text-secondary: #52525b;
-$text-muted: #a1a1aa;
+$text-muted: #71717a;
 $text-on-dark: #ffffff;
 
 // Borders & Shadows
-$border-color: #e4e4e7;
-$shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
-$shadow-md: 0 10px 25px rgba(200, 16, 16, 0.15);
+$border-color: #e2e5ea;
+$shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.07);
+$shadow-md: 0 14px 32px rgba(200, 16, 16, 0.16);
 
 // ==========================================
 // 2. Typography
@@ -38,7 +38,7 @@ $font-script: 'Caveat', cursive;
 // ==========================================
 // 3. Layout, Radius & Animation
 // ==========================================
-$container-width: 1200px;
+$container-width: 1236px;
 
 $radius-sm: 10px;
 $radius-md: 16px;
@@ -52,4 +52,3 @@ $transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 // ==========================================
 $bp-tablet: 992px;
 $bp-mobile: 640px;
-$container-width: 1236px;
