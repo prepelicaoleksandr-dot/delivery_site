@@ -1,6 +1,17 @@
 .section {
+  position: relative;
   padding: 70px 0 50px;
   background-color: $bg-primary;
+}
+
+.bgPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .heading {
@@ -152,42 +163,6 @@
   filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.45));
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
               filter 0.35s ease;
-}
-
-.courierImg {
-  right: 45px;
-  top: -75px;
-  width: 310px;
-  max-width: none;
-  z-index: 2;
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.4));
-  opacity: 0;
-  transform: translateX(100px);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.6s ease;
-
-  @media (max-width: $bp-tablet) {
-    max-width: 280px;
-    transform: translateY(30px);
-  }
-}
-
-.smokeImg {
-  position: absolute;
-  right: 12px;
-  bottom: -42px;
-  width: 145px;
-  height: auto;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.6s ease 0.35s,
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-
-  @media (max-width: $bp-tablet) {
-    display: none;
-  }
 }
 
 .courierImg {

@@ -2,6 +2,11 @@ import Header from './components/Header/Header.jsx';
 import Hero from './components/Hero/Hero';
 import PromoBanner from './components/PromoBanner/PromoBanner.jsx';
 import MenuSection from './components/MenuSection/MenuSection';
+import AboutUs from './components/AboutUs/AboutUs.jsx';
+import DeliveryService from './components/DeliveryService/DeliveryService.jsx';
+import Newsletter from './components/Newsletter/Newsletter.jsx';
+import BrandsStrip from './components/BrandsStrip/BrandsStrip.jsx';
+import Footer from './components/Footer/Footer.jsx';
 
 function App() {
   return (
@@ -21,6 +26,7 @@ function App() {
 
       <main>
         <PromoBanner
+          hasPattern
           sectionTitle="Today Deal"
           sectionEmoji="😋"
           offerText="Sale Offer 20% Off"
@@ -46,6 +52,11 @@ function App() {
           variant="courier"
           onClick={() => {}}
         />
+        <AboutUs onContactClick={() => {}} />
+        <DeliveryService />
+        <Newsletter />
+        <BrandsStrip />
+        <Footer />
       </main>
     </div>
   );

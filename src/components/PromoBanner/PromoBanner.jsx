@@ -2,6 +2,7 @@ import { useInView } from '../../hooks/useInView';
 import styles from './PromoBanner.module.scss';
 
 function PromoBanner({
+  hasPattern = false,
   sectionTitle,
   sectionEmoji,
   offerText,
@@ -24,6 +25,15 @@ function PromoBanner({
       ref={sectionRef}
       className={`${styles.section} ${isInView ? styles.inView : ''}`}
     >
+      {hasPattern && (
+        <img
+          src="/svg/Vector.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.bgPattern}
+        />
+      )}
+
       <div className="container">
         {sectionTitle && (
           <h2 className={styles.heading}>

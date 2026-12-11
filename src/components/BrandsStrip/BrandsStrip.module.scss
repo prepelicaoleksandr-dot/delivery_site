@@ -1,0 +1,41 @@
+.section {
+  padding: 25px 0 65px;
+  background-color: $bg-primary;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 32px;
+  width: 100%; // На всю ширину родителя (.container), в одну линию с баннерами
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+.logo {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+
+  @media (max-width: $bp-mobile) {
+    height: 60px;
+  }
+}
+
+.inView .item {
+  opacity: 1;
+  transform: translateY(0);
+}

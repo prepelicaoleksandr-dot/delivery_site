@@ -1,0 +1,158 @@
+.footer {
+  background: linear-gradient(95deg, #420606 0%, #6e0808 55%, #8a0c0c 100%);
+  color: $text-on-dark;
+  padding-top: 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto; // Первые 3 колонки делят пространство, 4-я (Contact) встаёт ровно по правому краю контейнера
+  gap: 48px;
+  padding-bottom: 54px;
+
+  @media (max-width: $bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $bp-mobile) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.colTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: $text-on-dark;
+  margin-bottom: 24px;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.link,
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba($text-on-dark, 0.88);
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: $accent-gold;
+    transform: translateX(3px);
+  }
+}
+
+.activeLink {
+  color: $accent-gold;
+  font-weight: 700;
+}
+
+.activeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $accent-gold;
+  flex-shrink: 0;
+}
+
+/* Колонка контактов */
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.contactItem {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-on-dark;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $accent-gold;
+  }
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.socialBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: $text-on-dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.facebook {
+  background-color: #1877f2;
+}
+
+.instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.twitter {
+  background-color: #1da1f2;
+}
+
+/* Нижняя полоса с копирайтом */
+.bottomBar {
+  border-top: 1px solid rgba($text-on-dark, 0.28);
+  padding: 24px 0;
+}
+
+.bottomContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.copyright {
+  font-size: 14px;
+  color: rgba($text-on-dark, 0.85);
+
+  strong {
+    font-weight: 700;
+    color: $text-on-dark;
+  }
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.bottomLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba($text-on-dark, 0.85);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $accent-gold;
+  }
+}
