@@ -1,19 +1,19 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './Header.module.scss';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: '#' },
-  { id: 'menu', label: 'Menu', href: '#menu' },
-  { id: 'dishes', label: 'Dishes', href: '#dishes' },
-  { id: 'restaurants', label: 'Restaurants', href: '#restaurants' },
-  { id: 'about', label: 'About us', href: '#about' },
+  { id: 'home', label: 'Home', href: '/#' },
+  { id: 'menu', label: 'Menu', href: '/#menu' },
+  { id: 'dishes', label: 'Dishes', href: '/#dishes' },
+  { id: 'restaurants', label: 'Restaurants', href: '/#restaurants' },
+  { id: 'about', label: 'About us', href: '/#about' },
 ];
 
-function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
+function Header({ cartCount = 0, user, onOpenCart, onOpenSearch, onOpenAuth }) {
   const [activeTab, setActiveTab] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Блокируем скролл страницы при открытом Drawer, закрываем по Escape и при растягивании окна > 992px
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -44,11 +44,17 @@ function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
     setIsMenuOpen(false);
   };
 
+  const getDashboardLabel = () => {
+    if (!user) return '';
+    if (user.role === 'admin') return '👑 Admin';
+    if (user.role === 'courier') return '🛵 Courier';
+    return `👤 ${user.name}`;
+  };
+
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        {/* Логотип */}
-        <a href="#" className={styles.logo} onClick={() => handleLinkClick('home')}>
+        <Link to="/" className={styles.logo} onClick={() => handleLinkClick('home')}>
           <span className={styles.logoBadge}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <g className={styles.burgerIcon}>
@@ -71,9 +77,8 @@ function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
           <span className={styles.logoText}>
             Smash <span className={styles.logoAmp}>&amp;</span> Dash
           </span>
-        </a>
+        </Link>
 
-        {/* Десктопная навигация по центру */}
         <nav className={styles.nav} aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <a
@@ -87,7 +92,6 @@ function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
           ))}
         </nav>
 
-        {/* Правый блок: Поиск, Корзина, Login, Бургер */}
         <div className={styles.actions}>
           <button className={styles.iconBtn} onClick={onOpenSearch} aria-label="Search">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -105,9 +109,15 @@ function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
             {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
           </button>
 
-          <button className={styles.loginBtn} onClick={onOpenAuth}>
-            Login
-          </button>
+          {user ? (
+            <Link to="/dashboard" className={styles.loginBtn}>
+              {getDashboardLabel()}
+            </Link>
+          ) : (
+            <button className={styles.loginBtn} onClick={onOpenAuth}>
+              Login
+            </button>
+          )}
 
           <button
             className={styles.burgerBtn}
@@ -122,14 +132,12 @@ function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
         </div>
       </div>
 
-      {/* Затемнение фона (Backdrop) */}
       <div
         className={`${styles.backdrop} ${isMenuOpen ? styles.backdropOpen : ''}`}
         onClick={() => setIsMenuOpen(false)}
         aria-hidden="true"
       />
 
-      {/* Выезжающее мобильное меню (Drawer справа) */}
       <aside
         className={`${styles.drawer} ${isMenuOpen ? styles.drawerOpen : ''}`}
         inert={!isMenuOpen}
@@ -161,15 +169,25 @@ function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
         </nav>
 
         <div className={styles.drawerFooter}>
-          <button
-            className={styles.drawerLoginBtn}
-            onClick={() => {
-              setIsMenuOpen(false);
-              onOpenAuth?.();
-            }}
-          >
-            Login / Sign Up
-          </button>
+          {user ? (
+            <Link
+              to="/dashboard"
+              className={styles.drawerLoginBtn}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {getDashboardLabel()} • Dashboard
+            </Link>
+          ) : (
+            <button
+              className={styles.drawerLoginBtn}
+              onClick={() => {
+                setIsMenuOpen(false);
+                onOpenAuth?.();
+              }}
+            >
+              Login / Sign Up
+            </button>
+          )}
         </div>
       </aside>
     </header>

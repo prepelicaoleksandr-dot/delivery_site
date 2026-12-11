@@ -1,55 +1,65 @@
+import { useState } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { useAuth } from './hooks/useAuth';
+import { useOrders } from './hooks/useOrders';
 import Header from './components/Header/Header.jsx';
-import Hero from './components/Hero/Hero';
-import PromoBanner from './components/PromoBanner/PromoBanner.jsx';
-import MenuSection from './components/MenuSection/MenuSection';
-import AboutUs from './components/AboutUs/AboutUs.jsx';
-import DeliveryService from './components/DeliveryService/DeliveryService.jsx';
-import Newsletter from './components/Newsletter/Newsletter.jsx';
-import BrandsStrip from './components/BrandsStrip/BrandsStrip.jsx';
 import Footer from './components/Footer/Footer.jsx';
+import AuthModal from './components/AuthModal/AuthModal.jsx';
+import HomePage from './pages/HomePage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
 
 function App() {
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
+
+  const auth = useAuth();
+  const { orders, updateOrderStatus } = useOrders();
+
   return (
     <div className="app">
-      <div className="hero-section">
-        <Header cartCount={2} />
-        <Hero />
+      <div className={isHomePage ? 'hero-section' : ''}>
+        <Header
+          cartCount={2}
+          user={auth.user}
+          onOpenAuth={() => setIsAuthOpen(true)}
+        />
+
+        {isHomePage && (
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+          </Routes>
+        )}
       </div>
 
-      <main>
-        <PromoBanner
-          hasPattern
-          sectionTitle="Today Deal"
-          sectionEmoji="😋"
-          offerText="Sale Offer 20% Off"
-          offerEmoji="🎉"
-          title="Double Cheese Burger"
-          description="Get This most Delicious Burger Now and Quench Your Hunger with Friends Now."
-          image="/images/today-burger.png"
-          imageAlt="Double Cheese Burger"
-          onClick={() => {}}
-        />
+      {!isHomePage && (
+        <main>
+          <Routes>
+            <Route
+              path="/dashboard"
+              element={
+                <DashboardPage
+                  user={auth.user}
+                  orders={orders}
+                  onUpdateStatus={updateOrderStatus}
+                  onLogout={auth.logout}
+                />
+              }
+            />
+          </Routes>
+        </main>
+      )}
 
-        <MenuSection />
+      <Footer />
 
-        <PromoBanner
-          offerText="Sale Offer 20% Off"
-          offerEmoji="🚀"
-          highlightTitle="Fastest"
-          title="Delivery Service"
-          description="Get This most Delicious Burger Now and Quench Your Hunger with Friends Now."
-          image="/images/delivery-person.png"
-          smokeImage="/images/smoke-trail.png"
-          imageAlt="Fastest Delivery Service"
-          variant="courier"
-          onClick={() => {}}
-        />
-        <AboutUs onContactClick={() => {}} />
-        <DeliveryService />
-        <Newsletter />
-        <BrandsStrip />
-        <Footer />
-      </main>
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        onLogin={auth.login}
+        onRegister={auth.register}
+        onLoginAsDemo={auth.loginAsDemo}
+      />
     </div>
   );
 }

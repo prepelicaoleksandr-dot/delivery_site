@@ -1,0 +1,243 @@
+.dashboard {
+  padding: 40px 0 80px;
+  min-height: 75vh;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: $bg-card;
+  padding: 24px 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  margin-bottom: 32px;
+}
+
+.roleBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(200, 16, 16, 0.1);
+  color: $accent;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.subtitle {
+  color: $text-muted;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.backBtn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: $bg-primary;
+  color: $text-primary;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: rgba(245, 158, 11, 0.2);
+  }
+}
+
+.logoutBtn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: $accent;
+  color: $text-on-dark;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sectionTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 18px;
+}
+
+.emptyCard {
+  background: $bg-card;
+  padding: 32px;
+  border-radius: 20px;
+  color: $text-muted;
+  text-align: center;
+}
+
+.ordersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.orderCard {
+  background: $bg-card;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.orderId {
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.orderTime {
+  font-size: 0.85rem;
+  color: $text-muted;
+}
+
+.statusBadge {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: $bg-primary;
+  color: $text-primary;
+}
+
+.new {
+  background: rgba(200, 16, 16, 0.12);
+  color: $accent;
+}
+
+.cooking {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.on_the_way {
+  background: rgba(59, 130, 246, 0.15);
+  color: #1d4ed8;
+}
+
+.delivered {
+  background: rgba(22, 163, 74, 0.15);
+  color: #15803d;
+}
+
+.orderMeta {
+  font-size: 0.9rem;
+  color: $text-muted;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    color: $text-primary;
+  }
+}
+
+.itemsList {
+  list-style: none;
+  padding: 12px 0;
+  border-top: 1px dashed rgba(0, 0, 0, 0.1);
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    color: $text-primary;
+  }
+}
+
+.orderFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.totalPrice {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.actionBtn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: $accent-gold;
+  color: $text-primary;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+}
+
+.successBtn {
+  background: #16a34a;
+  color: #fff;
+}
+
+.tracker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.trackerStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  opacity: 0.4;
+}
+
+.stepActive {
+  opacity: 1;
+
+  .stepDot {
+    background: $accent;
+  }
+}
+
+.stepDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $text-muted;
+}
+
+.stepLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+

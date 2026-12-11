@@ -1,0 +1,153 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: $bg-card;
+  border-radius: 24px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: $bg-primary;
+  color: $text-primary;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  &:hover {
+    background: $accent;
+    color: $text-on-dark;
+  }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: $bg-primary;
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: $text-muted;
+  background: transparent;
+  cursor: pointer;
+}
+
+.activeTab {
+  background: $bg-card;
+  color: $text-primary;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  input {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: $bg-primary;
+    font-size: 0.95rem;
+    color: $text-primary;
+
+    &:focus {
+      outline: none;
+      border-color: $accent-gold;
+    }
+  }
+}
+
+.submitBtn {
+  margin-top: 6px;
+  padding: 14px;
+  border-radius: 12px;
+  background: $accent;
+  color: $text-on-dark;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.demoSection {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.demoLabel {
+  display: block;
+  font-size: 0.8rem;
+  color: $text-muted;
+  margin-bottom: 10px;
+}
+
+.demoButtons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.demoBtn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: $bg-primary;
+  color: $text-primary;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+
+  &:hover {
+    border-color: $accent-gold;
+    background: rgba(245, 158, 11, 0.1);
+  }
+}
+
+.demoAdmin {
+  background: rgba(200, 16, 16, 0.08);
+  color: $accent;
+}
