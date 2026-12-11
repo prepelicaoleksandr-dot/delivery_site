@@ -137,11 +137,7 @@
 
   &:hover {
     background-color: $accent-gold;
-    transform: translateY(-2px);
-
-    .btnIcon svg {
-      transform: translateX(3px);
-    }
+    transform: translateY(0px);
   }
 }
 
