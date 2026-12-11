@@ -23,6 +23,7 @@ function App() {
         <Header
           cartCount={2}
           user={auth.user}
+          isDark={!isHomePage}
           onOpenAuth={() => setIsAuthOpen(true)}
         />
 

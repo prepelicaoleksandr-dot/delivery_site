@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { id: 'about', label: 'About us', href: '/#about' },
 ];
 
-function Header({ cartCount = 0, user, onOpenCart, onOpenSearch, onOpenAuth }) {
+function Header({ cartCount = 0, user, isDark = false, onOpenCart, onOpenSearch, onOpenAuth }) {
   const [activeTab, setActiveTab] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -52,7 +52,7 @@ function Header({ cartCount = 0, user, onOpenCart, onOpenSearch, onOpenAuth }) {
   };
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isDark ? styles.darkHeader : ''}`}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.logo} onClick={() => handleLinkClick('home')}>
           <span className={styles.logoBadge}>
