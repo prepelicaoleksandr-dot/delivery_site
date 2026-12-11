@@ -16,7 +16,7 @@ export const MENU_ITEMS = [
     oldPrice: 249,
     price: 199,
     isHot: true,
-    image: '/images/pizza-fajita.png',
+    image: '/images/products/image_b66e4c6c.jpg',
   },
   {
     id: 'pizza-2',
@@ -26,7 +26,7 @@ export const MENU_ITEMS = [
     oldPrice: 279,
     price: 219,
     isHot: true,
-    image: '/images/pizza-fajita.png',
+    image: '/images/products/image_b66e4c6c.jpg',
   },
   {
     id: 'pizza-3',
@@ -36,7 +36,7 @@ export const MENU_ITEMS = [
     oldPrice: 229,
     price: 179,
     isHot: false,
-    image: '/images/pizza-fajita.png',
+    image: '/images/products/image_b66e4c6c.jpg',
   },
   {
     id: 'pizza-4',
@@ -46,7 +46,7 @@ export const MENU_ITEMS = [
     oldPrice: 269,
     price: 209,
     isHot: true,
-    image: '/images/pizza-fajita.png',
+    image: '/images/products/image_b66e4c6c.jpg',
   },
 
   // Burgers
