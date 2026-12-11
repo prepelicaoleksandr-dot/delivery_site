@@ -204,7 +204,7 @@
 .inView {
   .courierImg {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) translateY(-2px);
   }
 
   .smokeImg {
@@ -213,6 +213,6 @@
   }
 
   .banner:hover .courierImg {
-    transform: translateX(-8px) translateY(-3px);
+    transform: translateX(-7px) translateY(-2px);
   }
 }
