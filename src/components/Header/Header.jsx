@@ -1,14 +1,56 @@
+import { useState, useEffect } from 'react';
 import styles from './Header.module.scss';
 
-function Header({ cartCount = 0, onOpenCart }) {
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#' },
+  { id: 'menu', label: 'Menu', href: '#menu' },
+  { id: 'dishes', label: 'Dishes', href: '#dishes' },
+  { id: 'restaurants', label: 'Restaurants', href: '#restaurants' },
+  { id: 'about', label: 'About us', href: '#about' },
+];
+
+function Header({ cartCount = 0, onOpenCart, onOpenSearch, onOpenAuth }) {
+  const [activeTab, setActiveTab] = useState('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Блокируем скролл страницы при открытом Drawer, закрываем по Escape и при растягивании окна > 992px
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 992) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isMenuOpen]);
+
+  const handleLinkClick = (id) => {
+    setActiveTab(id);
+    setIsMenuOpen(false);
+  };
+
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         {/* Логотип */}
-        <a href="#" className={styles.logo} onClick={() => setActiveTab('home')}>
+        <a href="#" className={styles.logo} onClick={() => handleLinkClick('home')}>
           <span className={styles.logoBadge}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              {/* Группа бургера */}
               <g className={styles.burgerIcon}>
                 <path
                   d="M5 10C5 6.68629 8.13401 4 12 4C15.866 4 19 6.68629 19 10H5Z"
@@ -20,7 +62,6 @@ function Header({ cartCount = 0, onOpenCart }) {
                   fill="#18181b"
                 />
               </g>
-              {/* Линии скорости (Dash) */}
               <g className={styles.speedLines}>
                 <path d="M1.5 12H3.5" stroke="#18181b" strokeWidth="2" strokeLinecap="round" />
                 <path d="M2 15.5H4" stroke="#18181b" strokeWidth="2" strokeLinecap="round" />
@@ -32,18 +73,23 @@ function Header({ cartCount = 0, onOpenCart }) {
           </span>
         </a>
 
-        {/* Навигация по центру */}
-        <nav className={styles.nav}>
-          <a href="#" className={`${styles.navLink} ${styles.active}`}>Home</a>
-          <a href="#menu" className={styles.navLink}>Menu</a>
-          <a href="#dishes" className={styles.navLink}>Dishes</a>
-          <a href="#restaurants" className={styles.navLink}>Resturants</a>
-          <a href="#about" className={styles.navLink}>About us</a>
+        {/* Десктопная навигация по центру */}
+        <nav className={styles.nav} aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={() => handleLinkClick(item.id)}
+              className={`${styles.navLink} ${activeTab === item.id ? styles.active : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Правый блок: Поиск, Корзина, Login */}
+        {/* Правый блок: Поиск, Корзина, Login, Бургер */}
         <div className={styles.actions}>
-          <button className={styles.iconBtn} aria-label="Search">
+          <button className={styles.iconBtn} onClick={onOpenSearch} aria-label="Search">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="8" />
               <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
@@ -59,9 +105,73 @@ function Header({ cartCount = 0, onOpenCart }) {
             {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
           </button>
 
-          <button className={styles.loginBtn}>Login</button>
+          <button className={styles.loginBtn} onClick={onOpenAuth}>
+            Login
+          </button>
+
+          <button
+            className={styles.burgerBtn}
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={isMenuOpen}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </div>
+
+      {/* Затемнение фона (Backdrop) */}
+      <div
+        className={`${styles.backdrop} ${isMenuOpen ? styles.backdropOpen : ''}`}
+        onClick={() => setIsMenuOpen(false)}
+        aria-hidden="true"
+      />
+
+      {/* Выезжающее мобильное меню (Drawer справа) */}
+      <aside
+        className={`${styles.drawer} ${isMenuOpen ? styles.drawerOpen : ''}`}
+        inert={!isMenuOpen}
+      >
+        <div className={styles.drawerHeader}>
+          <span className={styles.drawerTitle}>Menu</span>
+          <button
+            className={styles.closeBtn}
+            onClick={() => setIsMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className={styles.drawerNav} aria-label="Mobile navigation">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={() => handleLinkClick(item.id)}
+              className={`${styles.drawerLink} ${activeTab === item.id ? styles.drawerLinkActive : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className={styles.drawerFooter}>
+          <button
+            className={styles.drawerLoginBtn}
+            onClick={() => {
+              setIsMenuOpen(false);
+              onOpenAuth?.();
+            }}
+          >
+            Login / Sign Up
+          </button>
+        </div>
+      </aside>
     </header>
   );
 }

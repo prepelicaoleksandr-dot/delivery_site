@@ -1,9 +1,25 @@
 .header {
   position: relative;
-  z-index: 10;
+  z-index: 30;
   padding: 24px 0;
   color: $text-on-dark;
+
+  @media (max-width: $bp-mobile) {
+    padding: 18px 0;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
   animation: headerFadeDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @media (max-width: $bp-tablet) {
+    display: flex;
+    justify-content: space-between;
+  }
 }
 
 .logo {
@@ -14,6 +30,10 @@
   color: $text-on-dark;
   transition: $transition;
 
+  @media (max-width: $bp-mobile) {
+    gap: 9px;
+  }
+
   &:hover {
     .logoBadge {
       background-color: $accent-gold-hover;
@@ -22,12 +42,12 @@
     }
 
     .burgerIcon {
-      transform: translateX(1.5px) scaleY(0.92); // Эффект "Smash" (легкое сжатие)
+      transform: translateX(1.5px) scaleY(0.92);
     }
 
     .speedLines {
       opacity: 1;
-      transform: translateX(-2px); // Линии скорости вылетают назад
+      transform: translateX(-2px);
     }
 
     .logoAmp {
@@ -44,9 +64,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   box-shadow: 0 4px 12px rgba($accent-gold, 0.35);
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   overflow: hidden;
+
+  @media (max-width: $bp-mobile) {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 .burgerIcon {
@@ -66,6 +92,11 @@
   display: flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 18px;
+  }
 }
 
 .logoAmp {
@@ -76,39 +107,19 @@
   line-height: 1;
   display: inline-block;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
-@keyframes headerFadeDown {
-  0% {
-    opacity: 0;
-    transform: translateY(-15px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+  @media (max-width: $bp-mobile) {
+    font-size: 24px;
   }
 }
 
-.inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: $text-on-dark;
-}
-
+/* Десктопная навигация */
 .nav {
   display: flex;
   align-items: center;
   gap: 36px;
 
-  @media (max-width: $bp-mobile) {
+  @media (max-width: $bp-tablet) {
     display: none;
   }
 }
@@ -152,12 +163,18 @@
       transform: scaleX(1);
     }
   }
-}  
+}
 
+/* Правые кнопки */
 .actions {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 20px;
+
+  @media (max-width: $bp-mobile) {
+    gap: 16px;
+  }
 }
 
 .iconBtn {
@@ -203,5 +220,190 @@
   &:hover {
     background-color: $accent-gold;
     color: $text-primary;
+  }
+
+  @media (max-width: $bp-mobile) {
+    display: none; // на мобилке переносим внутрь Drawer
+  }
+}
+
+/* Кнопка-бургер */
+.burgerBtn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-sm;
+  background-color: rgba($bg-primary, 0.1);
+  border: 1px solid rgba($bg-primary, 0.18);
+  transition: $transition;
+
+  @media (max-width: $bp-tablet) {
+    display: flex;
+  }
+
+  span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: $text-on-dark;
+    border-radius: 2px;
+    transition: $transition;
+  }
+
+  &:hover {
+    background-color: rgba($accent-gold, 0.2);
+    border-color: rgba($accent-gold, 0.5);
+
+    span {
+      background-color: $accent-gold;
+    }
+  }
+}
+
+/* ==========================================
+   Slide-over Drawer (Мобильное меню справа)
+   ========================================== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(12, 2, 2, 0.65);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 90;
+}
+
+.backdropOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(300px, 82vw);
+  height: 100dvh;
+  background-color: #1c0303;
+  background-image: linear-gradient(180deg, #2b0505 0%, #160202 100%);
+  border-left: 1px solid rgba($bg-primary, 0.12);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 100;
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.7);
+}
+
+.drawerOpen {
+  transform: translateX(0);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba($bg-primary, 0.1);
+}
+
+.drawerTitle {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: $accent-gold;
+}
+
+.closeBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  background-color: rgba($bg-primary, 0.08);
+  color: $text-on-dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: $transition;
+
+  &:hover {
+    background-color: $accent-gold;
+    color: $text-primary;
+  }
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 500;
+  color: rgba($text-on-dark, 0.82);
+  padding: 12px 14px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    background-color: rgba($bg-primary, 0.07);
+    color: $text-on-dark;
+  }
+}
+
+.drawerLinkActive {
+  background-color: rgba($accent-gold, 0.14);
+  color: $accent-gold;
+  font-weight: 700;
+
+  &::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: $accent-gold;
+  }
+}
+
+.drawerFooter {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba($bg-primary, 0.1);
+}
+
+.drawerLoginBtn {
+  width: 100%;
+  background-color: $accent-gold;
+  color: $text-primary;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    background-color: $bg-primary;
+  }
+}
+
+@keyframes headerFadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

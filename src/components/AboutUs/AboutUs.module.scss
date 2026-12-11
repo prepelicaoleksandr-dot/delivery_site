@@ -1,6 +1,57 @@
 .section {
+  position: relative;
   padding: 70px 0 90px;
   background-color: $bg-primary;
+  overflow: hidden;
+
+  @media (max-width: $bp-tablet) {
+    padding: 52px 0 64px;
+  }
+}
+
+/* Точки по краям всей ширины экрана */
+.edgeDot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.42; // Лёгкий фоновый акцент без ряби
+  transform: scale(0.8); // Делаем чуть изящнее
+
+  @media (max-width: $bp-tablet) {
+    display: none;
+  }
+}
+
+.edgeAboutLeftTop {
+  width: 14px;
+  height: 14px;
+  background-color: #2dd4bf;
+  top: 140px;
+  left: 5%;
+}
+
+.edgeAboutLeftBottom {
+  width: 12px;
+  height: 12px;
+  background-color: #f97316;
+  bottom: 110px;
+  left: 8%;
+}
+
+.edgeAboutRightTop {
+  width: 13px;
+  height: 13px;
+  background-color: $accent-gold;
+  top: 120px;
+  right: 4%;
+}
+
+.edgeAboutRightBottom {
+  width: 15px;
+  height: 15px;
+  background-color: #162447;
+  bottom: 90px;
+  right: 6%;
 }
 
 /* Заголовок секции */
@@ -9,6 +60,10 @@
   flex-direction: column;
   align-items: center;
   margin-bottom: 60px;
+
+  @media (max-width: $bp-tablet) {
+    margin-bottom: 40px;
+  }
 }
 
 .heading {
@@ -16,6 +71,10 @@
   font-weight: 800;
   color: $text-primary;
   margin-bottom: 10px;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 26px;
+  }
 }
 
 .divider {
@@ -38,17 +97,17 @@
   background-color: #162447;
 }
 
-/* Сетка */
+/* Сетка строго по контейнеру */
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 1fr 1.15fr;
   align-items: center;
   gap: 48px;
 
   @media (max-width: $bp-tablet) {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 64px;
+    gap: 52px;
   }
 }
 
@@ -63,6 +122,9 @@
 
   @media (max-width: $bp-tablet) {
     align-items: center;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -110,7 +172,8 @@
   margin-bottom: 36px;
 
   @media (max-width: $bp-mobile) {
-    font-size: 34px;
+    font-size: 32px;
+    margin-bottom: 28px;
   }
 }
 
@@ -140,20 +203,33 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 50px; // Место внутри блока под выступающий колпак повара
+  padding-top: 56px;
+
+  @media (max-width: $bp-tablet) {
+    padding-top: 90px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding-top: 85px;
+  }
 }
 
 .chefStage {
   position: relative;
-  width: 510px; // Было 470px — делаем шире и выше под макет Figma
-  height: 450px; // Было 410px
+  width: 540px;
+  height: 475px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
 
+  @media (max-width: $bp-tablet) {
+    width: 440px;
+    height: 390px;
+  }
+
   @media (max-width: $bp-mobile) {
-    width: 310px;
-    height: 290px;
+    width: min(310px, 86vw);
+    height: 280px;
   }
 }
 
@@ -166,26 +242,43 @@
               0 18px 36px rgba(143, 22, 34, 0.22);
   transform: scale(0.92);
   opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.6s ease;
+
+  @media (max-width: $bp-tablet) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .chefImg {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 315px; // Чуть компактнее по ширине, чтобы бордовый фон широко выступал по бокам
+  width: 335px;
   max-width: none;
   height: auto;
   object-fit: contain;
-  border-bottom-left-radius: 130px;
-  border-bottom-right-radius: 130px;
+  border-bottom-left-radius: 135px;
+  border-bottom-right-radius: 135px;
   pointer-events: none;
   opacity: 0;
   transform: translateX(-50%) translateY(24px);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
               opacity 0.6s ease 0.15s;
 
+  @media (max-width: $bp-tablet) {
+    width: 280px;
+    opacity: 1;
+    transform: translateX(-50%);
+    transition: none;
+  }
+
   @media (max-width: $bp-mobile) {
-    width: 245px;
+    width: 220px;
+    border-bottom-left-radius: 90px;
+    border-bottom-right-radius: 90px;
   }
 }
 
@@ -203,31 +296,48 @@
   opacity: 0;
   transform: translateY(16px) scale(0.94);
 
+  @media (max-width: $bp-tablet) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   @media (max-width: $bp-mobile) {
-    padding: 8px 12px;
+    padding: 8px 10px;
     gap: 8px;
+    border-radius: 10px;
   }
 }
 
 .badgeExperience {
   top: 75px;
-  right: -65px; // Ставим плашку на правую границу широкого фона
+  right: -55px;
   transition: opacity 0.6s ease 0.4s,
               transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s;
 
   @media (max-width: $bp-tablet) {
-    right: -15px;
+    right: -20px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    top: 24px;
+    right: -4px;
   }
 }
 
 .badgeCook {
   bottom: 18px;
-  left: -85px;
+  left: -75px;
   transition: opacity 0.6s ease 0.55s,
               transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s;
 
   @media (max-width: $bp-tablet) {
-    left: -15px;
+    left: -20px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    bottom: 12px;
+    left: -4px;
   }
 }
 
@@ -241,12 +351,20 @@
   font-size: 13px;
   font-weight: 800;
   color: $text-primary;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 12px;
+  }
 }
 
 .badgeSub {
   font-size: 11px;
   font-weight: 500;
   color: $text-muted;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 10px;
+  }
 }
 
 .badgeAvatar {
@@ -259,61 +377,92 @@
   justify-content: center;
   font-size: 18px;
   flex-shrink: 0;
+
+  @media (max-width: $bp-mobile) {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
 }
 
-/* Декоративные точки из макета */
+/* Декоративные точки внутри контейнера */
 .floatDot {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  opacity: 0.65;
 }
 
 .dotNavyTop {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   background-color: #162447;
-  top: 0;
-  right: 95px;
+  top: -10px;
+  right: 60px;
 }
 
 .dotOrange {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   background-color: #f97316;
-  top: 105px;
-  left: 35px;
+  top: 110px;
+  left: -30px;
 }
 
 .dotTeal {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   background-color: #2dd4bf;
-  bottom: 105px;
-  left: 10px;
+  bottom: 110px;
+  left: -60px;
 }
 
 .dotMagenta {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   background-color: #db2777;
-  top: 32px;
-  right: 12px;
+  top: 28px;
+  right: -45px;
 }
 
 .dotGold {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   background-color: $accent-gold;
-  bottom: -24px;
+  bottom: -28px;
   left: 48%;
 }
 
 .dotNavyBottom {
+  width: 14px;
+  height: 14px;
+  background-color: #162447;
+  bottom: -52px;
+  left: -220px;
+
+  @media (max-width: $bp-tablet) {
+    display: none;
+  }
+}
+
+.dotCoralFar {
   width: 13px;
   height: 13px;
-  background-color: #162447;
-  bottom: -48px;
-  left: -120px;
+  background-color: #fb7185;
+  top: -35px;
+  left: -380px;
+
+  @media (max-width: $bp-tablet) {
+    display: none;
+  }
+}
+
+.dotMintFar {
+  width: 12px;
+  height: 12px;
+  background-color: #34d399;
+  bottom: 40px;
+  right: -130px;
 
   @media (max-width: $bp-tablet) {
     display: none;

@@ -10,8 +10,14 @@ function AboutUs({ onContactClick }) {
       ref={sectionRef}
       className={`${styles.section} ${isInView ? styles.inView : ''}`}
     >
+      {/* Декоративные точки по краям всей ширины экрана */}
+      <span className={`${styles.edgeDot} ${styles.edgeAboutLeftTop}`} aria-hidden="true" />
+      <span className={`${styles.edgeDot} ${styles.edgeAboutLeftBottom}`} aria-hidden="true" />
+      <span className={`${styles.edgeDot} ${styles.edgeAboutRightTop}`} aria-hidden="true" />
+      <span className={`${styles.edgeDot} ${styles.edgeAboutRightBottom}`} aria-hidden="true" />
+
       <div className="container">
-        {/* Заголовок секции с декоративной линией */}
+        {/* Заголовок секции */}
         <div className={styles.header}>
           <h2 className={styles.heading}>About Us</h2>
           <div className={styles.divider} aria-hidden="true">
@@ -20,11 +26,10 @@ function AboutUs({ onContactClick }) {
           </div>
         </div>
 
-        {/* Основная двухколоночная сетка */}
+        {/* Основная 2-колоночная сетка */}
         <div className={styles.grid}>
-          {/* Левая колонка */}
+          {/* Левая текстовая колонка */}
           <div className={styles.content}>
-            {/* Декоративная капсула-индикатор из макета */}
             <div className={styles.pillDecor} aria-hidden="true">
               <span className={styles.dotPeach} />
               <span className={styles.dotMint} />
@@ -41,24 +46,25 @@ function AboutUs({ onContactClick }) {
 
             <button
               type="button"
-              className={styles.contactBtn}
               onClick={onContactClick}
+              className={styles.contactBtn}
             >
               Contact Here
             </button>
           </div>
 
-          {/* Правая колонка с поваром и плавающими карточками */}
+          {/* Правая визуальная колонка с поваром */}
           <div className={styles.visual}>
-            {/* Декоративные цветные точки вокруг */}
+            {/* Декоративные плавающие точки вокруг повара */}
             <span className={`${styles.floatDot} ${styles.dotNavyTop}`} aria-hidden="true" />
             <span className={`${styles.floatDot} ${styles.dotOrange}`} aria-hidden="true" />
             <span className={`${styles.floatDot} ${styles.dotTeal}`} aria-hidden="true" />
             <span className={`${styles.floatDot} ${styles.dotMagenta}`} aria-hidden="true" />
             <span className={`${styles.floatDot} ${styles.dotGold}`} aria-hidden="true" />
             <span className={`${styles.floatDot} ${styles.dotNavyBottom}`} aria-hidden="true" />
+            <span className={`${styles.floatDot} ${styles.dotCoralFar}`} aria-hidden="true" />
+            <span className={`${styles.floatDot} ${styles.dotMintFar}`} aria-hidden="true" />
 
-            {/* Бордовая фигурная подложка + повар внутри одного враппера */}
             <div className={styles.chefStage}>
               <div className={styles.chefBackdrop} />
               <img
@@ -67,22 +73,26 @@ function AboutUs({ onContactClick }) {
                 className={styles.chefImg}
               />
 
-              {/* Плашка 1: Experience */}
+              {/* Всплывающая карточка Experience */}
               <div className={`${styles.infoBadge} ${styles.badgeExperience}`}>
                 <div className={styles.badgeText}>
-                  <span className={styles.badgeTitle}>Experience</span>
+                  <strong className={styles.badgeTitle}>Experience</strong>
                   <span className={styles.badgeSub}>5 Years Experience</span>
                 </div>
-                <div className={styles.badgeAvatar}>👨‍🍳</div>
+                <div className={styles.badgeAvatar} aria-hidden="true">
+                  👨‍🍳
+                </div>
               </div>
 
-              {/* Плашка 2: Cook */}
+              {/* Всплывающая карточка Cook */}
               <div className={`${styles.infoBadge} ${styles.badgeCook}`}>
                 <div className={styles.badgeText}>
-                  <span className={styles.badgeTitle}>Cook</span>
+                  <strong className={styles.badgeTitle}>Cook</strong>
                   <span className={styles.badgeSub}>Professional Level</span>
                 </div>
-                <div className={styles.badgeAvatar}>🧑‍🍳</div>
+                <div className={styles.badgeAvatar} aria-hidden="true">
+                  🧑‍🍳
+                </div>
               </div>
             </div>
           </div>

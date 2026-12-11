@@ -11,15 +11,7 @@ import Footer from './components/Footer/Footer.jsx';
 function App() {
   return (
     <div className="app">
-      <div
-        style={{
-          backgroundImage: `url('/images/Burger_BG.png')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          backgroundColor: '#240303',
-        }}
-      >
+      <div className="hero-section">
         <Header cartCount={2} />
         <Hero />
       </div>

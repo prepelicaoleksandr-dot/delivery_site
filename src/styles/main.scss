@@ -10,3 +10,17 @@
     padding: 0 20px;
   }
 }
+
+.hero-section {
+  background: #240303 url('/images/Burger_BG.png') no-repeat center / cover;
+
+  @media (max-width: $bp-tablet) {
+    background-size: 165% auto;
+    background-position: 90% center;
+  }
+
+  @media (max-width: $bp-mobile) {
+    background-size: auto 110%;
+    background-position: 79% center;
+  }
+}

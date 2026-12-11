@@ -2,6 +2,11 @@
   position: relative;
   padding: 70px 0 50px;
   background-color: $bg-primary;
+  overflow: hidden;
+
+  @media (max-width: $bp-tablet) {
+    padding: 48px 0 36px;
+  }
 }
 
 .bgPattern {
@@ -12,9 +17,19 @@
   height: auto;
   pointer-events: none;
   z-index: 0;
+
+  @media (max-width: $bp-tablet) {
+    width: 160px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    width: 120px;
+  }
 }
 
 .heading {
+  position: relative;
+  z-index: 1;
   text-align: center;
   font-size: 32px;
   font-weight: 800;
@@ -25,10 +40,21 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+
+  @media (max-width: $bp-tablet) {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
 }
 
 .banner {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   align-items: center;
@@ -58,8 +84,25 @@
 
   @media (max-width: $bp-tablet) {
     grid-template-columns: 1fr;
-    padding: 36px 28px;
+    padding: 32px 24px;
     text-align: center;
+    border-color: rgba($accent-gold, 0.35);
+
+    /* На планшете и мобилке отключаем анимации при наведении, оставляем только обводку */
+    &:hover {
+      border-color: rgba($accent-gold, 0.65);
+
+      .burgerImg,
+      .offerIcon,
+      .offerCustomIcon {
+        transform: none;
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45));
+      }
+    }
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: 28px 20px;
   }
 }
 
@@ -75,6 +118,8 @@
 .offerRow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 8px;
 }
@@ -85,7 +130,7 @@
   color: $text-on-dark;
 
   @media (max-width: $bp-mobile) {
-    font-size: 17px;
+    font-size: 16px;
   }
 }
 
@@ -95,6 +140,12 @@
   line-height: 1;
   transform: rotate(-10deg);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @media (max-width: $bp-tablet) {
+    font-size: 24px;
+    transform: none;
+    transition: none;
+  }
 }
 
 .offerCustomIcon {
@@ -102,6 +153,12 @@
   height: 34px;
   object-fit: contain;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @media (max-width: $bp-tablet) {
+    width: 28px;
+    height: 28px;
+    transition: none;
+  }
 }
 
 .title {
@@ -112,7 +169,7 @@
   margin-bottom: 12px;
 
   @media (max-width: $bp-mobile) {
-    font-size: 28px;
+    font-size: 26px;
   }
 }
 
@@ -140,6 +197,7 @@
 
   @media (max-width: $bp-tablet) {
     justify-content: center;
+    width: 100%;
   }
 }
 
@@ -152,7 +210,11 @@
   @media (max-width: $bp-tablet) {
     position: static;
     width: 100%;
-    max-width: 360px;
+    max-width: 340px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    max-width: 260px;
   }
 }
 
@@ -163,6 +225,15 @@
   filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.45));
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
               filter 0.35s ease;
+
+  @media (max-width: $bp-tablet) {
+    max-width: 340px;
+    transition: none;
+  }
+
+  @media (max-width: $bp-mobile) {
+    max-width: 260px;
+  }
 }
 
 .courierImg {
@@ -178,8 +249,14 @@
               opacity 0.6s ease;
 
   @media (max-width: $bp-tablet) {
-    max-width: 280px;
-    transform: translateY(30px);
+    max-width: 250px;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  @media (max-width: $bp-mobile) {
+    max-width: 210px;
   }
 }
 
@@ -205,6 +282,10 @@
   .courierImg {
     opacity: 1;
     transform: translateX(0) translateY(-2px);
+
+    @media (max-width: $bp-tablet) {
+      transform: none;
+    }
   }
 
   .smokeImg {
@@ -214,5 +295,9 @@
 
   .banner:hover .courierImg {
     transform: translateX(-7px) translateY(-2px);
+
+    @media (max-width: $bp-tablet) {
+      transform: none;
+    }
   }
 }

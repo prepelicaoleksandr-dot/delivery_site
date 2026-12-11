@@ -1,13 +1,64 @@
 .section {
+  position: relative;
   padding: 70px 0 90px;
   background-color: $bg-primary;
+  overflow: hidden;
+
+  @media (max-width: $bp-tablet) {
+    padding: 52px 0 64px;
+  }
+}
+
+/* Точки по краям всей ширины экрана */
+.edgeDot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.42;
+  transform: scale(0.8);
+
+  @media (max-width: $bp-tablet) {
+    display: none;
+  }
+}
+
+.edgeDelivLeftTop {
+  width: 13px;
+  height: 13px;
+  background-color: $accent-gold;
+  top: 90px;
+  left: 4%;
+}
+
+.edgeDelivLeftBottom {
+  width: 15px;
+  height: 15px;
+  background-color: #db2777;
+  bottom: 100px;
+  left: 7%;
+}
+
+.edgeDelivRightTop {
+  width: 14px;
+  height: 14px;
+  background-color: #2dd4bf;
+  top: 115px;
+  right: 5%;
+}
+
+.edgeDelivRightBottom {
+  width: 12px;
+  height: 12px;
+  background-color: #f97316;
+  bottom: 85px;
+  right: 8%;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  gap: 56px;
+  gap: 48px;
 
   @media (max-width: $bp-tablet) {
     grid-template-columns: 1fr;
@@ -22,19 +73,28 @@
   justify-content: center;
   align-items: center;
   padding-top: 40px;
+
+  @media (max-width: $bp-mobile) {
+    padding-top: 28px;
+  }
 }
 
 .girlStage {
   position: relative;
-  width: 510px; // Эталонная ширина из AboutUs
-  height: 450px; // Эталонная высота из AboutUs
+  width: 540px;
+  height: 475px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
 
+  @media (max-width: $bp-tablet) {
+    width: 440px;
+    height: 390px;
+  }
+
   @media (max-width: $bp-mobile) {
-    width: 310px;
-    height: 290px;
+    width: min(310px, 86vw);
+    height: 280px;
   }
 }
 
@@ -42,21 +102,25 @@
   width: 100%;
   height: 100%;
   background: radial-gradient(circle at 65% 30%, #b53a44 0%, #8f1622 100%);
-  // Зеркальный контур лекала повара (широкий правый верхний угол и мягкий низ)
   border-radius: 44% 38% 32% 28% / 48% 44% 28% 26%;
   box-shadow: 0 25px 60px rgba(245, 158, 11, 0.14),
               0 18px 36px rgba(143, 22, 34, 0.22);
   transform: scale(0.92);
   opacity: 0;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-}
 
+  @media (max-width: $bp-tablet) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 
 .girlImg {
   position: absolute;
   bottom: 0;
   left: 55%;
-  width: 750px; // Увеличили с 560px: кепка доходит до верха овала, а локоть и коробки выходят наружу
+  width: 790px;
   max-width: none;
   height: auto;
   object-fit: contain;
@@ -68,17 +132,28 @@
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
               opacity 0.6s ease 0.15s;
 
+  @media (max-width: $bp-tablet) {
+    left: 54%;
+    width: 650px;
+    opacity: 1;
+    transform: translateX(-50%);
+    transition: none;
+  }
+
   @media (max-width: $bp-mobile) {
-    left: 50%;
-    width: 340px;
+    left: 53%;
+    width: 520px;
+    border-bottom-left-radius: 90px;
+    border-bottom-right-radius: 95px;
   }
 }
 
-/* Декоративные точки */
+/* Декоративные точки внутри контейнера */
 .floatDot {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  opacity: 0.65;
 }
 
 .dotNavy {
@@ -129,6 +204,11 @@
 .content {
   display: flex;
   flex-direction: column;
+
+  @media (max-width: $bp-tablet) {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 .title {
@@ -151,9 +231,11 @@
 }
 
 .featuresList {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  text-align: left;
 }
 
 .featureCard {
@@ -161,35 +243,56 @@
   align-items: center;
   gap: 18px;
   background-color: $bg-card;
-  padding: 16px 24px;
+  padding: 16px 22px;
   border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
   opacity: 0;
   transform: translateX(24px);
   transition: opacity 0.6s ease,
               transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.25s ease;
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.09);
+    border-color: rgba($accent, 0.2);
+    box-shadow: 0 14px 34px rgba(184, 13, 13, 0.1);
+
+    .iconBox {
+      transform: scale(1.06) rotate(-3deg);
+    }
+  }
+
+  @media (max-width: $bp-tablet) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: 14px 16px;
+    gap: 14px;
   }
 }
 
 .iconBox {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
-  background-color: #f3f7f8;
+  background: linear-gradient(180deg, #b80d0d 0%, #800606 100%);
+  color: $text-on-dark;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
+  box-shadow: 0 8px 18px rgba(184, 13, 13, 0.26);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-.iconEmoji {
-  font-size: 24px;
-  line-height: 1;
+  @media (max-width: $bp-mobile) {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 .featureText {
@@ -202,12 +305,17 @@
   font-size: 16px;
   font-weight: 800;
   color: $text-primary;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 15px;
+  }
 }
 
 .featureSub {
   font-size: 12px;
   font-weight: 500;
   color: $text-muted;
+  line-height: 1.4;
 }
 
 /* Анимация по скроллу */

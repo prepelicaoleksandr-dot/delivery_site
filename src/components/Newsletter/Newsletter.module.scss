@@ -1,11 +1,20 @@
 .section {
-  padding: 185px 0 80px; // Чуть больше воздуха сверху под крупный бургер 520px
+  padding: 185px 0 70px; // было 150px — теперь с запасом под top: -165px бургера
   background-color: $bg-primary;
+  overflow: hidden;
+
+  @media (max-width: $bp-tablet) {
+    padding: 128px 0 56px;
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: 86px 0 40px;
+  }
 }
 
 .card {
   position: relative;
-  width: 100%; // На всю ширину родителя (.container), в одну линию с баннерами
+  width: 100%;
   background: linear-gradient(135deg, #6e0808 0%, #990c0c 55%, #7a0707 100%);
   border-radius: $radius-md;
   padding: 145px 32px 58px;
@@ -16,22 +25,34 @@
   transform: translateY(28px);
   transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 
+  @media (max-width: $bp-tablet) {
+    padding: 115px 28px 44px;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   @media (max-width: $bp-mobile) {
-    padding: 105px 20px 38px;
+    padding: 88px 18px 28px;
   }
 }
 
 .burgerWrapper {
   position: absolute;
-  top: -165px; // Пропорционально увеличенной ширине бургера
+  top: -165px;
   left: 50%;
   transform: translateX(-50%);
-  width: 620px; // Крупный сочный бургер под широкую плашку, как в Figma
+  width: 620px;
   pointer-events: none;
 
+  @media (max-width: $bp-tablet) {
+    top: -120px;
+    width: 440px;
+  }
+
   @media (max-width: $bp-mobile) {
-    top: -95px;
-    width: 290px;
+    top: -78px;
+    width: 260px;
   }
 }
 
@@ -41,10 +62,18 @@
   object-fit: contain;
   filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.45));
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @media (max-width: $bp-tablet) {
+    transition: none;
+  }
 }
 
 .card:hover .burgerImg {
   transform: translateY(-6px) scale(1.03);
+
+  @media (max-width: $bp-tablet) {
+    transform: none;
+  }
 }
 
 .header {
@@ -54,6 +83,13 @@
   justify-content: center;
   gap: 12px;
   margin-bottom: 14px;
+
+  @media (max-width: $bp-mobile) {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
 }
 
 .partyIcon {
@@ -61,9 +97,11 @@
   line-height: 1;
   transform: rotate(-12deg);
   margin-top: -4px;
+  flex-shrink: 0;
 
   @media (max-width: $bp-mobile) {
     font-size: 28px;
+    margin-top: 0;
   }
 }
 
@@ -73,8 +111,16 @@
   line-height: 1.25;
   color: $text-on-dark;
 
+  @media (max-width: $bp-tablet) {
+    font-size: 30px;
+  }
+
   @media (max-width: $bp-mobile) {
-    font-size: 24px;
+    font-size: 22px;
+
+    br {
+      display: none;
+    }
   }
 }
 
@@ -84,6 +130,10 @@
   font-size: 13px;
   line-height: 1.6;
   color: rgba($text-on-dark, 0.85);
+
+  @media (max-width: $bp-mobile) {
+    margin-bottom: 22px;
+  }
 }
 
 /* Форма ввода email */
@@ -123,6 +173,10 @@
   &::placeholder {
     color: rgba($text-on-dark, 0.85);
   }
+
+  @media (max-width: $bp-mobile) {
+    padding: 6px 8px;
+  }
 }
 
 .submitBtn {
@@ -142,6 +196,7 @@
 
   @media (max-width: $bp-mobile) {
     width: 100%;
+    padding: 13px 24px;
   }
 }
 

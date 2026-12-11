@@ -37,7 +37,7 @@ function Newsletter() {
               🎉
             </span>
             <h2 className={styles.title}>
-              Subscribe To Get 20% Off on
+              Subscribe To Get 20% Off on{' '}
               <br />
               your First Order
             </h2>

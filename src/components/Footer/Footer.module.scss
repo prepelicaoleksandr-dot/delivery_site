@@ -2,21 +2,38 @@
   background: linear-gradient(95deg, #420606 0%, #6e0808 55%, #8a0c0c 100%);
   color: $text-on-dark;
   padding-top: 64px;
+
+  @media (max-width: $bp-mobile) {
+    padding-top: 44px;
+  }
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto; // Первые 3 колонки делят пространство, 4-я (Contact) встаёт ровно по правому краю контейнера
+  grid-template-columns: 1fr 1fr 1fr auto;
   gap: 48px;
   padding-bottom: 54px;
 
   @media (max-width: $bp-tablet) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-bottom: 40px;
   }
 
   @media (max-width: $bp-mobile) {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 16px;
+    padding-bottom: 32px;
+  }
+}
+
+.column {
+  @media (max-width: $bp-mobile) {
+    &:last-child {
+      grid-column: 1 / -1; // Блок Contact на всю ширину внизу, чтобы длинный email не обрезался
+      padding-top: 20px;
+      border-top: 1px solid rgba($text-on-dark, 0.14);
+    }
   }
 }
 
@@ -25,12 +42,21 @@
   font-weight: 800;
   color: $text-on-dark;
   margin-bottom: 24px;
+
+  @media (max-width: $bp-mobile) {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
 }
 
 .linkList {
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  @media (max-width: $bp-mobile) {
+    gap: 12px;
+  }
 }
 
 .link,
@@ -68,6 +94,11 @@
   flex-direction: column;
   gap: 16px;
   margin-bottom: 24px;
+
+  @media (max-width: $bp-mobile) {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
 }
 
 .contactItem {
@@ -88,8 +119,8 @@
 }
 
 .socialBtn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 6px;
   color: $text-on-dark;
   display: flex;
@@ -120,6 +151,10 @@
 .bottomBar {
   border-top: 1px solid rgba($text-on-dark, 0.28);
   padding: 24px 0;
+
+  @media (max-width: $bp-mobile) {
+    padding: 18px 0;
+  }
 }
 
 .bottomContent {
@@ -128,6 +163,12 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
+
+  @media (max-width: $bp-mobile) {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
 }
 
 .copyright {
@@ -138,12 +179,20 @@
     font-weight: 700;
     color: $text-on-dark;
   }
+
+  @media (max-width: $bp-mobile) {
+    font-size: 13px;
+  }
 }
 
 .bottomLinks {
   display: flex;
   align-items: center;
   gap: 32px;
+
+  @media (max-width: $bp-mobile) {
+    gap: 24px;
+  }
 }
 
 .bottomLink {
