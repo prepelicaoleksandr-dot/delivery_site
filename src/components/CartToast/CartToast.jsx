@@ -1,30 +1,23 @@
 import { useEffect } from 'react';
 import styles from './CartToast.module.scss';
 
-function CartToast({ toast, onClose, onOpenCart }) {
+function ToastItem({ item, onRemove, onOpenCart, onClearAll }) {
   useEffect(() => {
-    if (!toast) return;
     const timer = setTimeout(() => {
-      onClose();
-    }, 3200);
+      onRemove(item.id);
+    }, 4500);
     return () => clearTimeout(timer);
-  }, [toast, onClose]);
-
-  if (!toast) return null;
+  }, [item.id, item.timestamp, onRemove]);
 
   return (
     <div className={styles.toast} role="status" aria-live="polite">
-      <img
-        src={toast.image}
-        alt={toast.title}
-        className={styles.image}
-      />
+      <img src={item.image} alt={item.title} className={styles.image} />
 
       <div className={styles.info}>
         <span className={styles.badge}>Добавлено в корзину</span>
-        <strong className={styles.title}>{toast.title}</strong>
+        <strong className={styles.title}>{item.title}</strong>
         <span className={styles.meta}>
-          ₴{toast.price} • В корзине: {toast.quantity} шт.
+          ₴{item.price} • В корзине: {item.cartQty} шт.
         </span>
       </div>
 
@@ -33,7 +26,7 @@ function CartToast({ toast, onClose, onOpenCart }) {
           type="button"
           className={styles.openBtn}
           onClick={() => {
-            onClose();
+            onClearAll();
             onOpenCart();
           }}
         >
@@ -42,14 +35,32 @@ function CartToast({ toast, onClose, onOpenCart }) {
         <button
           type="button"
           className={styles.closeBtn}
-          onClick={onClose}
+          onClick={() => onRemove(item.id)}
           aria-label="Закрыть уведомление"
         >
           ✕
         </button>
       </div>
 
-      <span key={toast.timestamp} className={styles.progressBar} />
+      <span key={item.timestamp} className={styles.progressBar} />
+    </div>
+  );
+}
+
+function CartToast({ toasts = [], onRemove, onClearAll, onOpenCart }) {
+  if (!toasts.length) return null;
+
+  return (
+    <div className={styles.stackContainer}>
+      {toasts.map((item) => (
+        <ToastItem
+          key={item.id}
+          item={item}
+          onRemove={onRemove}
+          onOpenCart={onOpenCart}
+          onClearAll={onClearAll}
+        />
+      ))}
     </div>
   );
 }

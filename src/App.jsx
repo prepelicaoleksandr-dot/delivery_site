@@ -15,7 +15,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 function App() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [toast, setToast] = useState(null);
+  const [toasts, setToasts] = useState([]);
 
   const location = useLocation();
   const isHomePage = location.pathname === '/';
@@ -28,26 +28,34 @@ function App() {
   const handleAddToCart = useCallback(
     (product, { silent = false } = {}) => {
       if (!product) return;
-      const existing = cart.items.find((item) => item.id === product.id);
-      const nextQty = (existing ? existing.quantity : 0) + 1;
+      const existingInCart = cart.items.find((item) => item.id === product.id);
+      const nextCartQty = (existingInCart ? existingInCart.quantity : 0) + 1;
 
       cart.addItem(product);
 
       if (!silent) {
-        setToast({
-          id: product.id,
-          title: product.title,
-          price: product.price,
-          image: product.image,
-          quantity: nextQty,
-          timestamp: Date.now(),
+        setToasts((prev) => {
+          const withoutCurrent = prev.filter((t) => t.id !== product.id);
+          const nextToast = {
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            image: product.image,
+            cartQty: nextCartQty,
+            timestamp: Date.now(),
+          };
+          return [...withoutCurrent, nextToast].slice(-4);
         });
       }
     },
     [cart]
   );
 
-  const closeToast = useCallback(() => setToast(null), []);
+  const removeToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const clearToasts = useCallback(() => setToasts([]), []);
 
   return (
     <div className="app">
@@ -58,7 +66,7 @@ function App() {
           isDark={!isHomePage}
           onOpenAuth={() => setIsAuthOpen(true)}
           onOpenCart={() => {
-            closeToast();
+            clearToasts();
             setIsCartOpen(true);
           }}
         />
@@ -72,7 +80,7 @@ function App() {
                   menuItems={menu.menuItems}
                   onAddToCart={handleAddToCart}
                   onOpenCart={() => {
-                    closeToast();
+                    clearToasts();
                     setIsCartOpen(true);
                   }}
                 />
@@ -124,8 +132,9 @@ function App() {
       />
 
       <CartToast
-        toast={toast}
-        onClose={closeToast}
+        toasts={toasts}
+        onRemove={removeToast}
+        onClearAll={clearToasts}
         onOpenCart={() => setIsCartOpen(true)}
       />
     </div>

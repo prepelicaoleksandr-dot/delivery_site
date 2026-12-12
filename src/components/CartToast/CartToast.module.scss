@@ -1,21 +1,15 @@
 @use 'sass:color';
 
-.toast {
+.stackContainer {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 950;
-  width: min(390px, calc(100vw - 32px));
-  background: $bg-card;
-  border: 1px solid $border-color;
-  border-radius: 16px;
-  padding: 12px 14px;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  z-index: 9999;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  overflow: hidden;
-  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-direction: column;
+  gap: 10px;
+  width: min(390px, calc(100vw - 32px));
+  pointer-events: none;
 
   @media (max-width: $bp-mobile) {
     right: 16px;
@@ -25,9 +19,25 @@
   }
 }
 
+.toast {
+  position: relative;
+  width: 100%;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  pointer-events: auto;
+  animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .image {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 10px;
   object-fit: contain;
   background: $bg-primary;
@@ -109,13 +119,13 @@
   width: 100%;
   background: linear-gradient(90deg, $accent 0%, $accent-gold 100%);
   transform-origin: left;
-  animation: shrinkBar 3.2s linear forwards;
+  animation: shrinkBar 4.5s linear forwards;
 }
 
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(16px) scale(0.97);
   }
   to {
     opacity: 1;
