@@ -6,7 +6,18 @@ import DeliveryService from '../components/DeliveryService/DeliveryService.jsx';
 import Newsletter from '../components/Newsletter/Newsletter.jsx';
 import BrandsStrip from '../components/BrandsStrip/BrandsStrip.jsx';
 
-function HomePage() {
+function HomePage({ menuItems = [], onAddToCart, onOpenCart }) {
+  const handlePromoBurgerClick = () => {
+    const promoBurger =
+      menuItems.find((item) => item.id === 'burger-2' && item.isAvailable !== false) ||
+      menuItems.find((item) => item.isAvailable !== false);
+
+    if (promoBurger && onAddToCart) {
+      onAddToCart(promoBurger);
+      onOpenCart?.();
+    }
+  };
+
   return (
     <>
       <Hero />
@@ -21,10 +32,10 @@ function HomePage() {
           description="Get This most Delicious Burger Now and Quench Your Hunger with Friends Now."
           image="/images/today-burger.png"
           imageAlt="Double Cheese Burger"
-          onClick={() => {}}
+          onClick={handlePromoBurgerClick}
         />
 
-        <MenuSection />
+        <MenuSection menuItems={menuItems} onAddToCart={onAddToCart} />
 
         <PromoBanner
           offerText="Sale Offer 20% Off"
@@ -36,7 +47,6 @@ function HomePage() {
           smokeImage="/images/smoke-trail.png"
           imageAlt="Fastest Delivery Service"
           variant="courier"
-          onClick={() => {}}
         />
         <AboutUs onContactClick={() => {}} />
         <DeliveryService />
@@ -48,4 +58,3 @@ function HomePage() {
 }
 
 export default HomePage;
-

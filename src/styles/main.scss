@@ -1,5 +1,28 @@
 @use './reset';
 
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin; 
+  scrollbar-color: #a1a1aa #f1f1f1;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a1a1aa;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
 .container {
   width: 100%;
   max-width: $container-width;
